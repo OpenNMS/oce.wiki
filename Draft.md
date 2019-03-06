@@ -2,6 +2,8 @@
 
 ## What is OCE?
 
+The OpenNMS Correlation Engine (OCE) provides a framework for performing correlation of alarms (i.e. faults) into higher level situations.
+
 ### AIOps for OpenNMS
 
 * Fault correlation
