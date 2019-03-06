@@ -76,11 +76,13 @@ Leverage the OIA for your own extensions.
 ### The easy way (Deployment A)
 
 Run OCE in OpenNMS
+Talk about how we integrate with OpenNMS (OIA)
 Send event & alarm history to Elasticsearch
 
 ### The hard way (Deployment B)
 
 Better scale & resilience
+Talk about how we integrate with OpenNMS (OIA)
 
 ```
 Minion ->  Kafka -> OpennNMS -> ES
