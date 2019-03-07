@@ -121,7 +121,7 @@ Run the health check again to verify that everything was loaded correctly:
 health:check
 ```
 
-TODO: The "main" driver should also expose a health check
+* TODO: The "main" driver should also expose a health check
 
 You can use enumerate the available graphs using:
 ```
