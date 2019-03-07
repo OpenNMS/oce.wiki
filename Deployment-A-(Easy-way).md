@@ -10,12 +10,76 @@ In this deployment _OCE_ interfaces with _OpenNMS_ via the [OpenNMS Integration 
 ## Prerequisites
 
 * An instance of OpenNMS Horizon 24.0.0 or greater
+* An Elasticsearch instance/cluster running 6.3.0 or greater
+
+> If you don't already have a suitable Elasticsearch instance, you can try spinning one up using [Elastic's official Docker images](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html).
 
 ## OpenNMS Configuration
 
-### Enable Syslogd
+### Enable OpenNMS Syslogd
 
-Enable Syslogd in `$OPENNMS_HOME/etc/service-configuration.xml`.
+Enable Syslogd in `$OPENNMS_HOME/etc/service-configuration.xml` by changing:
+```
+<service enabled="false">
+    <name>OpenNMS:Name=Syslogd</name>
+```
+
+to:
+```
+<service>
+    <name>OpenNMS:Name=Syslogd</name>
+```
+
+### Enable alarm history storage for Elasticsearch
+
+From the Karaf shell, run:
+```
+config:edit org.opennms.features.alarms.history.elastic
+config:property-set elasticUrl http://localhost:9200
+config:update
+```
+
+> Update URL accordingly to point to your Elasticsearch instance.
+
+And install the feature using:
+```
+feature:install opennms-alarm-history-elastic
+```
+
+
+
+### Make the flow health check happy
+
+The `opennms-flows` feature is installed by default, and the health check will fail no Elasticsearch server is configured.
+You can choose to either uninstall the feature (using `feature:uninstall opennms-flows`)
+
+```
+config:edit org.opennms.features.flows.persistence.elastic
+config:property-set elasticUrl http://localhost:9200
+config:update
+```
+
+> Update URL accordingly to point to your Elasticsearch instance.
+
+### Validate your setup
+
+Ensure that the Elasticsearch is properly configured, and all the other health checks are happy before proceeding.
+In the Karaf shell, run:
+```
+health:check
+```
+
+You should see output similar to:
+```
+admin@opennms> health:check
+Verifying the health of the container
+
+Verifying installed bundles                                       [ Success  ]
+Connecting to ElasticSearch ReST API (Flows)                      [ Success  ]
+Number of active alarms stored in Elasticsearch (Alarm History)   [ Success  ] => Found 0 alarms.
+
+=> Everything is awesome
+```
 
 ## OCE Installation
 
@@ -43,25 +107,32 @@ Install the package
 yum -y install opennms-oce-plugin
 ```
 
-From the Karaf shell, install the features:
+From the Karaf shell, install the feature set:
 ```
-feature:install opennms-oce-plugin oce-driver-main oce-engine-cluster oce-features-graph-shell oce-datasource-opennms-direct oce-processor-standalone
+feature:install oce-opennms-standalone
 ```
 
-* TODO: Create a single feature that installs all of this by default.
+> We bundle many common features up together for ease of use. But you can also install these individually if for example you would like to run using a different _engine_.
 
 ### Verify
 
+Run the health check again to verify that everything was loaded correctly:
 ```
-> health:check
+health:check
 ```
 
+TODO: The "main" driver should also expose a health check
+
+You can use enumerate the available graphs using:
 ```
-> graph:list 
+oce:list-graphs
+```
+
+You should see output similar to:
+```
+admin@opennms> oce:list-graphs 
 cluster: 0 situations on 0 vertices and 0 edges.
 ```
-
-* TODO: Prefix `graph` shell command with `oce`
 
 ### Updating the plugin
 
