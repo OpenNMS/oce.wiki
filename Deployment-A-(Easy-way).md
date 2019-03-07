@@ -62,3 +62,27 @@ cluster: 0 situations on 0 vertices and 0 edges.
 ```
 
 * TODO: Prefix `graph` shell command with `oce`
+
+### Updating the plugin
+
+```
+# rpm -qa  | grep oce
+opennms-oce-plugin-1.0.0-SNAPSHOT20190307013412.noarch
+```
+
+```
+# yum update opennms-oce-plugin
+```
+
+```
+# rpm -qa | grep oce
+opennms-oce-plugin-1.0.0-SNAPSHOT20190307033810.noarch
+```
+
+```
+feature:install $same_as_above
+```
+
+> Only works with 4.2.3 right now - need to wait for `jira/NMS-10539`
+
+* TODO: If the OCE plugin is uninstalled, the configurations will be removed, so may process un-formatted events for the duration of time at which the plugin was disabled. Halt Sink consumers while the operation is in progress? `opennms-sink:halt`.
