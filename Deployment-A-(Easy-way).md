@@ -7,6 +7,10 @@ In addition to _OpenNMS_ we also recommend setting up _Helm_ to view and manage 
 
 In this deployment _OCE_ interfaces with _OpenNMS_ via the [OpenNMS Integration API (OIA)](https://github.com/OpenNMS/opennms-integration-api).
 
+## Limitations
+
+1. OIA does not yet have interfaces that support retrieving topology information (i.e. links between nodes), so the graph will not reflect these.
+
 ## Prerequisites
 
 * An instance of OpenNMS Horizon 24.0.0 or greater
