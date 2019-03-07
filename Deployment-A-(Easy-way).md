@@ -16,3 +16,49 @@ In this deployment _OCE_ interfaces with _OpenNMS_ via the [OpenNMS Integration 
 ### Enable Syslogd
 
 Enable Syslogd in `$OPENNMS_HOME/etc/service-configuration.xml`.
+
+## OCE Installation
+
+### Setup YUM repository
+
+```
+echo '[opennms_plugin-snapshot]
+name=opennms_plugin-snapshot
+baseurl=https://packagecloud.io/opennms/plugin-snapshot/el/7/$basearch
+repo_gpgcheck=1
+gpgcheck=0
+enabled=1
+gpgkey=https://packagecloud.io/opennms/plugin-snapshot/gpgkey
+sslverify=1
+sslcacert=/etc/pki/tls/certs/ca-bundle.crt
+metadata_expire=300' > /etc/yum.repos.d/opennms-plugins.repo 
+```
+
+* TODO: Mirror this repository into http://yum.opennms.org/
+
+### Install OCE
+
+Install the package
+```
+yum -y install opennms-oce-plugin
+```
+
+From the Karaf shell, install the features:
+```
+feature:install opennms-oce-plugin oce-driver-main oce-engine-cluster oce-features-graph-shell oce-datasource-opennms-direct oce-processor-standalone
+```
+
+* TODO: Create a single feature that installs all of this by default.
+
+### Verify
+
+```
+> health:check
+```
+
+```
+> graph:list 
+cluster: 0 situations on 0 vertices and 0 edges.
+```
+
+* TODO: Prefix `graph` shell command with `oce`
