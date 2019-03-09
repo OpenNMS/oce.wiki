@@ -43,7 +43,7 @@ config:property-set elasticUrl http://localhost:9200
 config:update
 ```
 
-> Update URL accordingly to point to your Elasticsearch instance.
+> Update the URL accordingly to point to your Elasticsearch instance.
 
 And install the feature using:
 ```
@@ -63,7 +63,7 @@ config:property-set elasticUrl http://localhost:9200
 config:update
 ```
 
-> Update URL accordingly to point to your Elasticsearch instance.
+> Update the URL accordingly to point to your Elasticsearch instance.
 
 ### Validate your setup
 
@@ -89,6 +89,9 @@ Number of active alarms stored in Elasticsearch (Alarm History)   [ Success  ] =
 
 ### Setup YUM repository
 
+OCE packages are currently available via a YUM repository hosted on packagecloud: https://packagecloud.io/opennms/plugin-snapshot
+
+You can install the repository using:
 ```
 echo '[opennms_plugin-snapshot]
 name=opennms_plugin-snapshot
@@ -102,7 +105,7 @@ sslcacert=/etc/pki/tls/certs/ca-bundle.crt
 metadata_expire=300' > /etc/yum.repos.d/opennms-plugins.repo 
 ```
 
-* TODO: Mirror this repository into http://yum.opennms.org/
+* TODO: We should mirror these repositories to https://yum.opennms.org/
 
 ### Install OCE
 
@@ -160,4 +163,4 @@ feature:install $same_as_above
 
 > Only works with 4.2.3 right now - need to wait for `jira/NMS-10539`
 
-* TODO: If the OCE plugin is uninstalled, the configurations will be removed, so may process un-formatted events for the duration of time at which the plugin was disabled. Halt Sink consumers while the operation is in progress? `opennms-sink:halt`.
+* TODO: If the OCE plugin is uninstalled, the configurations will be removed, so we may process un-formatted events for the duration of time at which the plugin was disabled. Can we find a way to halt Sink consumers while the operation is in progress? `opennms-sink:halt`.
