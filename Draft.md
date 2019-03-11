@@ -1,56 +1,5 @@
 # Documentation
 
-## What is OCE?
-
-The OpenNMS Correlation Engine (OCE) provides a framework for performing correlation of alarms (i.e. faults) into higher level situations.
-
-### AIOps for OpenNMS
-
-* Fault correlation
-* Anomaly detection for time series (soon)
-
-### How does fault correlation work?
-
-#### Inventory in OpenNMS is converted to a graph
-
-Nodes, their components and their relations are used to build a graph.
-
-* [Insert Screenshot: Node page with SNMP interfaces listed]
-* [Insert Diagram: Corresponding vertices and edges]
-
-The vertices on the graph are referred to as "inventory objects".
-Inventory objects (IOs) are linked to other IOs through their relationships.
-The meta-model and inventory mapping logic in the [InventoryDatasource](https://github.com/OpenNMS/oce/blob/master/datasource/api/src/main/java/org/opennms/oce/datasource/api/InventoryDatasource.java) drive how the graph is layed out.
-
-#### Alarms are attached to the graph
-
-In OpenNMS, alarms can now be attached to specific managed object (MO) types and MO instances.
-
-* [Insert Screenshot: Alarm table in Helm]
-* [Insert Diagram: Graph with alarms attached to the vertices]
-
-The association is performed when alarms are created using an [OIA extension](https://github.com/OpenNMS/opennms-integration-api).
-
-#### We group alarms on the graph into clusters
-
-We aim to group the alarms into clusters based on their level or similarity, and whether or not they share the same root cause.
-
-* [Insert Diagram: Graph with circles around groups of alarms denoting clusters]
-
-Different clustering algorithms can be used:
-1. Deep Learning (AI with TensorFlow) 
-1. DB-Scan (Unsupervised ML)
-
-#### We create situations for related alarms
-
-When we determine that a group of alarms are related, we send an event to OpenNMS.
-OpenNMS will then create a new situation for the set of related alarms.
-Situations are also managed like alarms.
-
-We use Drools rules for managing the state of all alarms including situations.
-These are used to propagate the severity: the severity of a situation is the maximum severity of all related alarms + 1
-They are used to propagate acknowledgments: if all of the related alarms on a situation are acknowledged, then the situation is also acknowledged.
-
 ### Support multi-vendor stacks
 
 To effectively use OCE, event & alarm configuration needs to enriched with additional meta-data.
@@ -66,12 +15,6 @@ What do we need to do to add other vendors?
  * Possibly write event enrichment/translation rules
 
 [Talk to us](https://chat.opennms.com) if you need help here
-
-### An OpenNMS plugin
-
-The OCE framework built on top of the [OIA](https://github.com/OpenNMS/opennms-integration-api)
-
-Leverage the OIA for your own extensions.
 
 ## How do I get started using OCE?
 
